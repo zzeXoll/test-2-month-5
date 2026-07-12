@@ -1,0 +1,307 @@
+/* Общие стили и шрифты */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  padding: 20px;
+}
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Шапка и верхние кнопки навигации */
+.header {
+  margin-bottom: 30px;
+}
+.header nav {
+  display: flex;
+  gap: 15px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 12px;
+}
+.nav-link {
+  text-decoration: none;
+  color: #64748b;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+.nav-link:hover {
+  color: #0f172a;
+  background-color: #f1f5f9;
+}
+.nav-link.active {
+  color: #2563eb;
+  background-color: #eff6ff;
+}
+
+/* Главная страница */
+.task-manager-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.title-row h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Кнопка фильтра */
+.btn-filter {
+  background: white;
+  border: 1px solid #cbd5e1;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-filter:hover {
+  background: #f8fafc;
+}
+
+/* 🟥 Сетка Квадратов с Задачами */
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  min-height: 150px;
+}
+.task-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+  transition: transform 0.2s;
+}
+.task-card:hover {
+  transform: translateY(-2px);
+}
+.task-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  padding-right: 60px;
+}
+.task-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+/* Индикаторы приоритета (Badge) внутри квадратов */
+.badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.badge.high, .p-btn.high { background-color: #ef4444; }
+.badge.middle, .p-btn.middle { background-color: #f59e0b; }
+.badge.normal, .p-btn.normal { background-color: #10b981; }
+
+/* Кнопки действий на карточке */
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+.card-actions button {
+  flex: 1;
+  background: #f1f5f9;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #334155;
+  transition: background 0.2s;
+}
+.card-actions button:hover {
+  background: #e2e8f0;
+}
+
+/* 📥 Форма объявлений / добавления */
+.form-section {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px dashed #cbd5e1;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+  margin-top: 20px;
+}
+.form-section h3 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+.task-form {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 200px;
+}
+.input-field {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-field:focus {
+  border-color: #2563eb;
+}
+.error-msg {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Выбор приоритета в форме */
+.priority-selector {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 40px;
+}
+.priority-selector span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+}
+.p-btn {
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.4;
+  transition: all 0.2s;
+}
+.p-btn.active {
+  opacity: 1;
+  transform: scale(1.05);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+}
+.submit-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  height: 40px;
+  transition: background 0.2s;
+  align-self: flex-start;
+}
+.submit-btn:hover {
+  background: #1d4ed8;
+}
+
+/* 📄 Страница деталей задачи */
+.detail-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+.back-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 15px;
+  display: inline-flex;
+  align-items: center;
+}
+.detail-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05);
+}
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+.detail-desc {
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.about-page { display: flex; flex-direction: column; gap: 50px; padding: 20px 0; }
+
+.hero-section { display: flex; justify-content: space-between; align-items: center; gap: 40px; background: white; padding: 40px; border-radius: 24px; border: 1px solid #e2e8f0; }
+
+.hero-text { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+
+.hero-text p { font-size: 18px; line-height: 1.6; color: #475569; }
+
+.go-tasks-btn { background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; width: max-content; }
+
+.hero-image-mock {
+  flex: 1;
+  max-width: 400px;
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.04));
+}
+
+
+.values-section h2 { font-size: 26px; text-align: center; margin-bottom: 10px; }
+
+
+.subtitle { text-align: center; color: #64748b; margin-bottom: 35px; }
+
+.values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+
+.value-item { background: white; padding: 25px; border-radius: 16px; border: 1px solid #e2e8f0; }
+
+.value-item h3 { font-size: 16px; margin-bottom: 10px; color: #2563eb; }
+
+.value-item p { color: #64748b; font-size: 14px; line-height: 1.5; }
